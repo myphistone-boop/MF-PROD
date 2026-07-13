@@ -129,6 +129,21 @@ const HomeMobile: React.FC<HomeMobileProps> = ({ onNavigate }) => {
                 Téléchargez la fiche d'inscription pour la saison 2026-2027 et contactez-nous pour finaliser votre inscription.
               </p>
 
+              {/* Aperçu de la fiche - clic pour ouvrir le PDF */}
+              <a
+                href={ASSETS.SAISON_26_27.FICHE_INSCRIPTION}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block mb-4 rounded-2xl overflow-hidden border border-white/10 bg-white max-w-[220px] mx-auto"
+              >
+                <img
+                  src="/fiche-inscription-preview.webp"
+                  alt="Aperçu de la fiche d'inscription MF Prod 2026-2027"
+                  className="w-full h-auto"
+                  loading="lazy"
+                />
+              </a>
+
               <a
                 href={ASSETS.SAISON_26_27.FICHE_INSCRIPTION}
                 target="_blank"

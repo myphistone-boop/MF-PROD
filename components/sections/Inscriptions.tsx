@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { ASSETS } from '../../assets';
-import { Calendar, Download, Phone, FileText } from 'lucide-react';
+import { Calendar, Download, Phone } from 'lucide-react';
 
 /**
  * Section Inscriptions Saison 2026-2027 : fiche d'inscription téléchargeable + contact.
@@ -48,9 +48,28 @@ const Inscriptions: React.FC = () => {
               </div>
             </div>
 
-            <div className="hidden lg:flex w-64 h-64 rounded-[3rem] bg-white/5 border border-white/10 items-center justify-center flex-shrink-0">
-              <FileText size={96} className="text-brand-cyan/60" strokeWidth={1} />
-            </div>
+            {/* Aperçu de la fiche d'inscription - clic pour ouvrir le PDF */}
+            <a
+              href={ASSETS.SAISON_26_27.FICHE_INSCRIPTION}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden lg:block w-72 flex-shrink-0 group"
+              aria-label="Ouvrir la fiche d'inscription PDF"
+            >
+              <div className="relative rounded-[2rem] overflow-hidden border-2 border-white/10 bg-white shadow-2xl transition-all duration-500 group-hover:border-brand-cyan/60 group-hover:scale-[1.03]">
+                <img
+                  src="/fiche-inscription-preview.webp"
+                  alt="Aperçu de la fiche d'inscription MF Prod 2026-2027"
+                  className="w-full h-auto"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-5">
+                  <span className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-white">
+                    <Download size={14} /> Ouvrir le PDF
+                  </span>
+                </div>
+              </div>
+            </a>
           </div>
         </div>
       </div>
