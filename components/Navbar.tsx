@@ -2,8 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { View, NavItem } from '../types';
 import { NAV_ITEMS, LOGO_URL } from '../constants';
-import { ASSETS } from '../assets';
-import { Menu, X, ChevronDown, ChevronUp, Phone } from 'lucide-react';
+import { Menu, X, ChevronDown, ChevronUp } from 'lucide-react';
 
 interface NavbarProps {
   currentView: View;
@@ -150,19 +149,7 @@ const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate }) => {
           </div>
 
           {/* Right Section */}
-          <div className="flex items-center gap-3 lg:gap-5 flex-shrink-0">
-            {/* Badge Saison 2026-2027 - couleurs de la banderole */}
-            <a
-              href={ASSETS.SAISON_26_27.TELEPHONE_LINK}
-              className="flex flex-col items-center leading-tight lg:flex-row lg:gap-3 px-3 py-1.5 lg:px-5 lg:py-2.5 rounded-full bg-gradient-to-r from-brand-cyan via-brand-magenta to-brand-orange text-white shadow-[0_5px_20px_rgba(255,0,122,0.4)] hover:scale-105 transition-transform"
-              aria-label="Saison 2026-2027 - Appeler le 06 06 57 89 51"
-            >
-              <span className="text-[7px] lg:text-[10px] font-black uppercase tracking-[0.15em] lg:tracking-[0.25em] whitespace-nowrap">Saison 2026-2027</span>
-              <span className="flex items-center gap-1.5 text-[8px] lg:text-[10px] font-black tracking-[0.1em] lg:tracking-[0.2em] whitespace-nowrap">
-                <Phone size={10} /> {ASSETS.SAISON_26_27.TELEPHONE}
-              </span>
-            </a>
-
+          <div className="flex items-center gap-5 flex-shrink-0">
             <button
               className="lg:hidden text-white p-2"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
