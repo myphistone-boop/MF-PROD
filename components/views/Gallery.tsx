@@ -35,6 +35,13 @@ const Gallery: React.FC<GalleryProps> = ({ onNavigate }) => {
   ];
 
   const historicalEvents = [
+    // 2026 - Spectacles de la saison 2026
+    { id: 26, year: 2026, date: "2026", type: "SPECTACLE", title: "Rois & Reines de la Pop", url: "https://storage.googleapis.com/novelec_assets/MF%20PROD/POP%20S26.webp" },
+    { id: 27, year: 2026, date: "2026", type: "SPECTACLE", title: "Music's Girls", url: "https://storage.googleapis.com/novelec_assets/MF%20PROD/GIRLS%20S26.webp" },
+    { id: 28, year: 2026, date: "2026", type: "SPECTACLE", title: "Marie Curie", url: "https://storage.googleapis.com/novelec_assets/MF%20PROD/MARIE%20S26.webp" },
+    { id: 29, year: 2026, date: "2026", type: "SPECTACLE", title: "Boogie Wonderland", url: "https://storage.googleapis.com/novelec_assets/MF%20PROD/BOOGIE%20S26.webp" },
+    { id: 30, year: 2026, date: "2026", type: "SPECTACLE", title: "Nouvelles Exploratrices", url: "https://storage.googleapis.com/novelec_assets/MF%20PROD/EXP%20S26.webp" },
+
     // 2025
     { id: 1, year: 2025, date: "21 – 25 JUILLET 2025", type: "STAGE", title: "Stage Comédie Musicale", url: "https://storage.googleapis.com/novelec_assets/MF%20PROD/EVE/EVENEMENT%201_evenements__stage-comedie-musicale-21-au25-juillet-2025-mfprod-724x1024.webp" },
     { id: 2, year: 2025, date: "18 AVRIL 2025", type: "CONCERT", title: "Grand Concert Chorale", url: "https://storage.googleapis.com/novelec_assets/MF%20PROD/EVE/EVENEMENT%202_evenements__Affiche-grand-concert-chorale-18-avril-2025-mfprod-724x1024.webp" },
@@ -93,7 +100,7 @@ const Gallery: React.FC<GalleryProps> = ({ onNavigate }) => {
     }
   };
 
-  const years = [2025, 2024, 2023, 2022];
+  const years = [2026, 2025, 2024, 2023, 2022];
 
   return (
     <div className="w-full pt-32 lg:pt-48 pb-24 px-6 lg:px-12 bg-brand-light dark:bg-brand-dark transition-colors duration-500 min-h-screen relative">

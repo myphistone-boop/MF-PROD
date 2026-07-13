@@ -5,7 +5,7 @@ import { Calendar, Sparkles, ChevronRight, ChevronLeft } from 'lucide-react';
 
 const UpcomingShows: React.FC = () => {
   const scrollRef = useRef<HTMLDivElement>(null);
-  const shows = ASSETS.SHOWS_2026;
+  const shows = ASSETS.SHOWS_2026_27;
 
   const scroll = (direction: 'left' | 'right') => {
     if (scrollRef.current) {
@@ -32,7 +32,7 @@ const UpcomingShows: React.FC = () => {
         <div className="text-center mb-10 lg:mb-12 lg:opacity-0 lg:translate-y-10 lg:animate-fade-in-up">
           <div className="inline-flex items-center gap-3 px-6 py-3 rounded-full border-2 border-brand-orange/50 bg-brand-orange/5 dark:bg-gradient-to-r dark:from-brand-magenta/20 dark:to-brand-orange/20 mb-8 shadow-xl dark:shadow-[0_0_30px_rgba(255,138,0,0.2)] animate-breathe">
             <Calendar size={18} className="text-brand-orange" />
-            <span className="text-xs lg:text-sm uppercase tracking-[0.4em] text-brand-dark dark:text-white font-black">Saison 2026</span>
+            <span className="text-xs lg:text-sm uppercase tracking-[0.4em] text-brand-dark dark:text-white font-black">Saison 2026-2027</span>
           </div>
           <h2 className="font-sans font-black text-4xl md:text-5xl lg:text-7xl text-brand-dark dark:text-white mb-6 tracking-tighter uppercase leading-none">
             LES PROCHAINES <br />
@@ -72,7 +72,7 @@ const UpcomingShows: React.FC = () => {
                 {/* 1. TOP BADGE - OUTSIDE IMAGE */}
                 <div className="mb-6 flex items-center gap-3 px-4 py-2 rounded-full border border-brand-magenta/30 bg-brand-magenta/5 dark:bg-brand-magenta/10 shadow-lg dark:shadow-[0_0_15px_rgba(255,0,122,0.1)]">
                    <Sparkles size={12} className="text-brand-magenta animate-pulse" />
-                   <span className="text-[10px] font-black text-brand-dark dark:text-white uppercase tracking-[0.2em]">Saison 2026</span>
+                   <span className="text-[10px] font-black text-brand-dark dark:text-white uppercase tracking-[0.2em]">Saison 2026-2027</span>
                 </div>
 
                 {/* 2. IMAGE CARD */}
@@ -91,12 +91,12 @@ const UpcomingShows: React.FC = () => {
                 <div className="mt-8 text-center w-full">
                    <div className="h-[2px] w-12 bg-brand-magenta mx-auto mb-5 shadow-[0_0_10px_#FF007A]"></div>
                    
-                   <h4 className="text-brand-dark dark:text-white font-black text-2xl lg:text-3xl uppercase tracking-tighter leading-none mb-2 drop-shadow-md">
-                     MF PROD <span className="text-brand-magenta">PRODUCTION</span>
+                   <h4 className="text-brand-dark dark:text-white font-black text-xl lg:text-2xl uppercase tracking-tighter leading-none mb-2 drop-shadow-md">
+                     {show.title}
                    </h4>
-                   
+
                    <p className="text-brand-cyan font-black text-sm lg:text-lg uppercase tracking-[0.3em] drop-shadow-[0_0_10px_rgba(0,210,255,0.4)]">
-                     EXCLUSIVITÉ
+                     MF PROD <span className="text-brand-magenta">EXCLUSIVITÉ</span>
                    </p>
                 </div>
               </div>

@@ -2,8 +2,9 @@ import React, { useState } from 'react';
 import { View } from '../../types';
 import { LOGO_URL } from '../../constants';
 import { ASSETS } from '../../assets';
-import { Zap, Play, Calendar, Star, Mic2, Handshake, Phone, Mail, MapPin, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Zap, Play, Calendar, Star, Mic2, Handshake, Phone, Mail, MapPin, ChevronLeft, ChevronRight, Sparkles, Ticket, Download } from 'lucide-react';
 import { Button } from '../ui/Button';
+import SeasonBanner from '../sections/SeasonBanner';
 
 interface HomeMobileProps {
   onNavigate: (view: View) => void;
@@ -11,7 +12,7 @@ interface HomeMobileProps {
 
 const HomeMobile: React.FC<HomeMobileProps> = ({ onNavigate }) => {
   const [currentShowIndex, setCurrentShowIndex] = useState(0);
-  const shows = ASSETS.SHOWS_2026;
+  const shows = ASSETS.SHOWS_2026_27;
 
   const scrollToPrestations = () => {
     const element = document.getElementById('prestations');
@@ -31,12 +32,27 @@ const HomeMobile: React.FC<HomeMobileProps> = ({ onNavigate }) => {
   return (
     <div className="w-full relative bg-brand-dark">
 
+      {/* BANDEROLE SAISON 2026-2027 */}
+      <SeasonBanner />
+
       {/* HERO - Version mobile ultra-simple */}
-      <section className="min-h-[50vh] w-full flex flex-col items-center justify-center px-6 pt-24 pb-12">
+      <section className="min-h-[50vh] w-full flex flex-col items-center justify-center px-6 pt-8 pb-12">
         <div className="flex items-center gap-3 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 mb-3">
           <Zap size={12} className="text-brand-cyan" />
           <span className="text-[8px] uppercase tracking-[0.3em] text-brand-light font-bold">MF Prod - Creative Studio</span>
         </div>
+
+        {/* Étiquette Saison 2026-2027 */}
+        <a
+          href={ASSETS.SAISON_26_27.TELEPHONE_LINK}
+          className="flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-full border-2 border-brand-orange/50 bg-brand-orange/10 mb-3"
+        >
+          <Calendar size={12} className="text-brand-orange" />
+          <span className="text-[8px] uppercase tracking-[0.2em] text-white font-black">Saison 2026-2027 · {ASSETS.SAISON_26_27.DEMARRAGE}</span>
+          <span className="inline-flex items-center gap-1.5 text-[8px] uppercase tracking-[0.2em] text-brand-orange font-black">
+            <Phone size={10} /> {ASSETS.SAISON_26_27.TELEPHONE}
+          </span>
+        </a>
 
         <h1 className="mt-4 font-sans font-extrabold text-4xl text-white leading-[0.9] tracking-tighter mb-3 uppercase text-center">
           L'ART DE <br />
@@ -57,14 +73,89 @@ const HomeMobile: React.FC<HomeMobileProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* NOW PLAYING - Version mobile simple */}
+      {/* À L'AFFICHE : COCO - Version mobile simple */}
+      <section className="relative pt-4 pb-12 bg-brand-dark px-6">
+        <div className="max-w-[1400px] mx-auto">
+          <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full border border-brand-orange/30 bg-brand-orange/10 mb-4">
+            <Sparkles size={12} className="text-brand-orange" />
+            <span className="text-[8px] uppercase tracking-[0.3em] text-brand-orange font-bold">Actuellement à l'affiche</span>
+          </div>
+
+          <h2 className="font-sans font-black text-3xl text-white mb-3 tracking-tighter uppercase leading-none">
+            COCO
+          </h2>
+
+          <p className="text-sm text-brand-light/60 mb-6 leading-relaxed">
+            Un voyage coloré et émouvant inspiré des traditions et de la magie des souvenirs. Une épopée musicale pour toute la famille.
+          </p>
+
+          <div className="relative aspect-[2/3] rounded-2xl overflow-hidden bg-brand-dark-soft mb-6">
+            <img src={ASSETS.SAISON_26_27.COCO_AFFICHE} className="w-full h-full object-cover" alt="Affiche du spectacle COCO" loading="eager" />
+          </div>
+
+          <a
+            href={ASSETS.SAISON_26_27.BILLETTERIE_COCO}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center gap-3 w-full py-4 rounded-full bg-brand-magenta text-white font-black uppercase tracking-widest text-[10px] mb-3"
+          >
+            <Ticket size={16} /> Billetterie
+          </a>
+          <button
+            onClick={() => onNavigate(View.PRODUCTION_SPECTACLES, { sectionId: 'coco' } as any)}
+            className="flex items-center justify-center gap-3 w-full py-4 rounded-full border border-brand-cyan text-brand-cyan font-black uppercase tracking-widest text-[10px]"
+          >
+            En savoir plus
+          </button>
+        </div>
+      </section>
+
+      {/* INSCRIPTIONS SAISON 2026-2027 - Version mobile simple */}
+      <section className="relative pt-4 pb-12 bg-brand-dark px-6">
+        <div className="max-w-[1400px] mx-auto">
+          <div className="relative p-6 rounded-[2rem] bg-brand-dark-soft border border-white/10 overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-br from-brand-cyan/10 to-brand-magenta/10 pointer-events-none" />
+            <div className="relative z-10 text-center">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-brand-orange/40 bg-brand-orange/10 mb-4">
+                <Calendar size={12} className="text-brand-orange" />
+                <span className="text-[8px] uppercase tracking-[0.2em] text-white font-black">Saison 2026-2027 · {ASSETS.SAISON_26_27.DEMARRAGE}</span>
+              </div>
+
+              <h2 className="font-sans font-black text-2xl text-white mb-3 tracking-tighter uppercase leading-none">
+                INSCRIPTIONS <span className="gradient-text italic">OUVERTES</span>
+              </h2>
+
+              <p className="text-xs text-brand-light/60 mb-6 leading-relaxed">
+                Téléchargez la fiche d'inscription pour la saison 2026-2027 et contactez-nous pour finaliser votre inscription.
+              </p>
+
+              <a
+                href={ASSETS.SAISON_26_27.FICHE_INSCRIPTION}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-3 w-full py-4 rounded-full bg-brand-cyan text-brand-dark font-black uppercase tracking-widest text-[10px] mb-3"
+              >
+                <Download size={16} /> Fiche d'inscription (PDF)
+              </a>
+              <a
+                href={ASSETS.SAISON_26_27.TELEPHONE_LINK}
+                className="flex items-center justify-center gap-3 w-full py-4 rounded-full border border-white/20 text-white font-black uppercase tracking-widest text-[10px]"
+              >
+                <Phone size={16} /> {ASSETS.SAISON_26_27.TELEPHONE}
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* NOS CRÉATIONS - Version mobile simple */}
       <section className="relative pt-4 pb-12 bg-brand-dark px-6">
         <div className="max-w-[1400px] mx-auto">
           <div className="flex flex-col gap-8">
             <div className="flex-1">
               <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full border border-brand-magenta/30 bg-brand-magenta/10 mb-4">
                 <Play size={12} className="text-brand-magenta" />
-                <span className="text-[8px] uppercase tracking-[0.3em] text-brand-magenta font-bold">À l'affiche</span>
+                <span className="text-[8px] uppercase tracking-[0.3em] text-brand-magenta font-bold">Nos créations</span>
               </div>
 
               <h2 className="font-sans font-black text-3xl text-white mb-3 tracking-tighter uppercase leading-none">
@@ -103,7 +194,7 @@ const HomeMobile: React.FC<HomeMobileProps> = ({ onNavigate }) => {
           <div className="text-center mb-10">
             <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full border border-brand-orange/30 bg-brand-orange/10 mb-4">
               <Calendar size={12} className="text-brand-orange" />
-              <span className="text-[8px] uppercase tracking-[0.3em] text-brand-orange font-bold">Agenda 2026</span>
+              <span className="text-[8px] uppercase tracking-[0.3em] text-brand-orange font-bold">Saison 2026-2027</span>
             </div>
 
             <h2 className="font-sans font-black text-3xl text-white mb-3 tracking-tighter uppercase leading-none">
@@ -139,7 +230,7 @@ const HomeMobile: React.FC<HomeMobileProps> = ({ onNavigate }) => {
               </div>
 
               {/* Texte en dessous */}
-              <p className="text-sm text-brand-light/60 mt-4 text-center">Production 2026 MF Prod</p>
+              <p className="text-sm text-brand-light/60 mt-4 text-center">Saison 2026-2027 · MF Prod</p>
             </div>
 
             {/* Indicateurs de pagination */}

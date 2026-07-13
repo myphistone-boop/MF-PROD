@@ -3,11 +3,11 @@ import React, { useEffect, useState, useRef } from 'react';
 import { Button } from '../../ui/Button';
 import { View, BookingContext } from '../../../types';
 import { ASSETS } from '../../../assets';
-import { 
-  Zap, ArrowLeft, Star, Users, Clock, Camera, 
+import {
+  Zap, ArrowLeft, Star, Users, Clock, Camera,
   Sparkles, ChevronRight, UserPlus, MapPin,
-  MousePointer2, ChevronLeft, Calendar, 
-  ImageIcon, History, ChevronDown
+  MousePointer2, ChevronLeft, Calendar,
+  ImageIcon, History, ChevronDown, Ticket
 } from 'lucide-react';
 
 interface Props { onNavigate: (view: View, context?: BookingContext) => void; }
@@ -67,84 +67,179 @@ const ProductionSpectacles: React.FC<Props> = ({ onNavigate }) => {
         }
     };
 
-    // --- DATA : SAISON 2026 ---
+    // --- DATA : SAISON 2026-2027 ---
     const upcomingShows = [
-        {
-            id: "pop",
-            title: "LES ROIS ET REINES DE LA POP",
-            year: "2026",
-            duration: "2 H",
-            artists: "Troupe Pop MF",
-            desc: "Un hommage flamboyant aux icônes mondiales. De Michael Jackson à Madonna, une explosion de tubes intergénérationnels portée par une mise en scène ultra-moderne.",
-            details: "Scénographie LED immersive, 12 danseurs et 4 chanteurs lead. Une production qui repousse les limites du show live.",
-            image: ASSETS.SHOWS_2026.find(s => s.id === "pop")?.url || "",
-            tag: "PRODUCTION 2026",
-            color: "brand-cyan"
-        },
-        {
-            id: "girls",
-            title: "MUSIC'S GIRLS",
-            year: "2026",
-            duration: "1 H 45",
-            artists: "Ensemble Féminin",
-            desc: "Le pouvoir au féminin. Une célébration des plus grandes voix de femmes à travers les décennies. De la soul au R'n'B moderne.",
-            details: "Un spectacle puissant, élégant et engagé, mettant en lumière l'excellence vocale féminine de notre troupe.",
-            image: ASSETS.SHOWS_2026.find(s => s.id === "girls")?.url || "",
-            tag: "PRODUCTION 2026",
-            color: "brand-magenta"
-        },
         {
             id: "coco",
             title: "COCO",
-            year: "2026",
+            year: "2026-2027",
             duration: "1 H 30",
-            artists: "Troupe Scénique",
+            artists: "Troupe MF Prod",
             desc: "Un voyage coloré et émouvant inspiré des traditions et de la magie des souvenirs. Une épopée musicale pour toute la famille.",
             details: "Costumes traditionnels revisités, décors enchanteurs et une partition musicale qui touche le cœur.",
-            image: ASSETS.SHOWS_2026.find(s => s.id === "coco")?.url || "",
-            tag: "PRODUCTION 2026",
-            color: "brand-orange"
+            image: ASSETS.SHOWS_2026_27.find(s => s.id === "coco")?.url || "",
+            tag: "SAISON 2026-2027",
+            color: "brand-orange",
+            ticketUrl: ASSETS.SAISON_26_27.BILLETTERIE_COCO
         },
         {
-            id: "curie",
-            title: "MARIE CURIE",
-            year: "2026",
-            duration: "2 H",
-            artists: "Comédie Musicale",
-            desc: "L'histoire épique d'une femme qui a changé la science. Un spectacle biographique intense, poétique et visuellement époustouflant.",
-            details: "Une narration théâtrale rythmée par des compositions originales. Le destin d'une pionnière raconté avec force.",
-            image: ASSETS.SHOWS_2026.find(s => s.id === "curie")?.url || "",
-            tag: "PRODUCTION 2026",
+            id: "colors",
+            title: "COLORS",
+            year: "2026-2027",
+            duration: "1 H 30",
+            artists: "Troupe MF Prod",
+            desc: "Un spectacle musical haut en couleurs. Un tourbillon de chansons et de tableaux vitaminés pour toute la famille.",
+            details: "Mise en scène rythmée et costumes éclatants portés par la troupe MF Prod.",
+            image: ASSETS.SHOWS_2026_27.find(s => s.id === "colors")?.url || "",
+            tag: "SAISON 2026-2027",
             color: "brand-cyan"
         },
         {
-            id: "boogie",
-            title: "BOOGIE WONDERLAND",
-            year: "2026",
-            duration: "2 H 15",
-            artists: "Troupe Disco MF",
-            desc: "Le retour du Disco. Boules à facettes, pattes d'éph' et rythmes endiablés pour une soirée 100% paillettes et énergie communicative.",
-            details: "Interactivité maximale avec le public. Les plus grands hits Earth, Wind & Fire, Chic et bien d'others.",
-            image: ASSETS.SHOWS_2026.find(s => s.id === "boogie")?.url || "",
-            tag: "PRODUCTION 2026",
+            id: "inspecteur",
+            title: "L'INSPECTEUR MÈNE L'ENQUÊTE",
+            year: "2026-2027",
+            duration: "1 H 30",
+            artists: "Troupe MF Prod",
+            desc: "Une comédie musicale policière pleine de suspense et d'humour. L'inspecteur aura besoin du public pour résoudre l'enquête.",
+            details: "Un spectacle interactif où chansons et indices s'enchaînent jusqu'au dénouement final.",
+            image: ASSETS.SHOWS_2026_27.find(s => s.id === "inspecteur")?.url || "",
+            tag: "SAISON 2026-2027",
             color: "brand-magenta"
         },
         {
-            id: "exploratrices",
-            title: "LES NOUVELLES EXPLORATRICES",
-            year: "2026",
+            id: "melodies",
+            title: "LES MÉLODIES DU BONHEUR",
+            year: "2026-2027",
             duration: "1 H 30",
-            artists: "Aventure & Chant",
-            desc: "Partez à la découverte de contrées imaginaires avec ces pionnières de l'aventure moderne. Un voyage onirique et musical.",
-            details: "Mise en scène intégrant du mapping vidéo pour des décors changeant au gré des explorations de la troupe.",
-            image: ASSETS.SHOWS_2026.find(s => s.id === "exploratrices")?.url || "",
-            tag: "PRODUCTION 2026",
+            artists: "Troupe MF Prod",
+            desc: "Les plus belles mélodies qui font du bien, réunies dans un spectacle chaleureux et familial.",
+            details: "Un répertoire intemporel interprété en live par la troupe MF Prod.",
+            image: ASSETS.SHOWS_2026_27.find(s => s.id === "melodies")?.url || "",
+            tag: "SAISON 2026-2027",
+            color: "brand-cyan"
+        },
+        {
+            id: "pirates",
+            title: "PIRATES",
+            year: "2026-2027",
+            duration: "1 H 30",
+            artists: "Troupe MF Prod",
+            desc: "Larguez les amarres pour une grande aventure musicale sur les mers. Chants, abordages et trésors au programme.",
+            details: "Un spectacle épique et familial porté par des décors et des costumes d'aventure.",
+            image: ASSETS.SHOWS_2026_27.find(s => s.id === "pirates")?.url || "",
+            tag: "SAISON 2026-2027",
+            color: "brand-orange"
+        },
+        {
+            id: "pop-idol",
+            title: "POP IDOL",
+            year: "2026-2027",
+            duration: "1 H 45",
+            artists: "Troupe MF Prod",
+            desc: "Le meilleur de la pop d'hier et d'aujourd'hui, interprété 100% en live.",
+            details: "Un concert-spectacle énergique qui reprend les plus grands hits de la pop internationale.",
+            image: ASSETS.SHOWS_2026_27.find(s => s.id === "pop-idol")?.url || "",
+            tag: "SAISON 2026-2027",
+            color: "brand-magenta"
+        },
+        {
+            id: "tubes",
+            title: "QUE DES TUBES",
+            year: "2026-2027",
+            duration: "1 H 45",
+            artists: "Troupe MF Prod",
+            desc: "Un show rythmé qui enchaîne uniquement les plus grands tubes. Impossible de ne pas chanter.",
+            details: "Une playlist géante jouée en live, pensée pour faire danser toutes les générations.",
+            image: ASSETS.SHOWS_2026_27.find(s => s.id === "tubes")?.url || "",
+            tag: "SAISON 2026-2027",
+            color: "brand-cyan"
+        },
+        {
+            id: "starac",
+            title: "STAR AC GENERATION",
+            year: "2026-2027",
+            duration: "1 H 45",
+            artists: "Troupe MF Prod",
+            desc: "Un hommage aux grandes voix et aux tubes révélés par la Star Academy.",
+            details: "Retrouvez l'ambiance des primes mythiques dans un spectacle 100% live.",
+            image: ASSETS.SHOWS_2026_27.find(s => s.id === "starac")?.url || "",
+            tag: "SAISON 2026-2027",
             color: "brand-orange"
         }
     ];
 
     // --- DATA : HISTORIQUE (MF PROD ANTHOLOGY) ---
     const historicalShows = [
+        {
+            id: "pop",
+            title: "LES ROIS ET REINES DE LA POP",
+            year: "2026",
+            producer: "MF PROD",
+            duration: "2 H",
+            artists: "TROUPE POP MF",
+            desc: "Un hommage flamboyant aux icônes mondiales. De Michael Jackson à Madonna, une explosion de tubes intergénérationnels portée par une mise en scène ultra-moderne.",
+            details: "Scénographie LED immersive, 12 danseurs et 4 chanteurs lead. Une production qui repousse les limites du show live.",
+            stats: "SAISON 2026",
+            locations: "Drôme / Ardèche",
+            image: ASSETS.SHOWS_HISTORY_2026.find(s => s.id === "pop")?.url || "",
+            tag: "SAISON 2026"
+        },
+        {
+            id: "girls",
+            title: "MUSIC'S GIRLS",
+            year: "2026",
+            producer: "MF PROD",
+            duration: "1 H 45",
+            artists: "ENSEMBLE FÉMININ",
+            desc: "Le pouvoir au féminin. Une célébration des plus grandes voix de femmes à travers les décennies. De la soul au R'n'B moderne.",
+            details: "Un spectacle puissant, élégant et engagé, mettant en lumière l'excellence vocale féminine de notre troupe.",
+            stats: "SAISON 2026",
+            locations: "Drôme / Ardèche",
+            image: ASSETS.SHOWS_HISTORY_2026.find(s => s.id === "girls")?.url || "",
+            tag: "SAISON 2026"
+        },
+        {
+            id: "curie",
+            title: "MARIE CURIE",
+            year: "2026",
+            producer: "MF PROD",
+            duration: "2 H",
+            artists: "COMÉDIE MUSICALE",
+            desc: "L'histoire épique d'une femme qui a changé la science. Un spectacle biographique intense, poétique et visuellement époustouflant.",
+            details: "Une narration théâtrale rythmée par des compositions originales. Le destin d'une pionnière raconté avec force.",
+            stats: "SAISON 2026",
+            locations: "Drôme / Ardèche",
+            image: ASSETS.SHOWS_HISTORY_2026.find(s => s.id === "curie")?.url || "",
+            tag: "SAISON 2026"
+        },
+        {
+            id: "boogie",
+            title: "BOOGIE WONDERLAND",
+            year: "2026",
+            producer: "MF PROD",
+            duration: "2 H 15",
+            artists: "TROUPE DISCO MF",
+            desc: "Le retour du Disco. Boules à facettes, pattes d'éph' et rythmes endiablés pour une soirée 100% paillettes et énergie communicative.",
+            details: "Interactivité maximale avec le public. Les plus grands hits Earth, Wind & Fire, Chic et bien d'autres.",
+            stats: "SAISON 2026",
+            locations: "Drôme / Ardèche",
+            image: ASSETS.SHOWS_HISTORY_2026.find(s => s.id === "boogie")?.url || "",
+            tag: "SAISON 2026"
+        },
+        {
+            id: "exploratrices",
+            title: "LES NOUVELLES EXPLORATRICES",
+            year: "2026",
+            producer: "MF PROD",
+            duration: "1 H 30",
+            artists: "AVENTURE & CHANT",
+            desc: "Partez à la découverte de contrées imaginaires avec ces pionnières de l'aventure moderne. Un voyage onirique et musical.",
+            details: "Mise en scène intégrant du mapping vidéo pour des décors changeant au gré des explorations de la troupe.",
+            stats: "SAISON 2026",
+            locations: "Drôme / Ardèche",
+            image: ASSETS.SHOWS_HISTORY_2026.find(s => s.id === "exploratrices")?.url || "",
+            tag: "SAISON 2026"
+        },
         {
             id: "fever",
             title: "GROUPE FEVER",
@@ -357,7 +452,7 @@ const ProductionSpectacles: React.FC<Props> = ({ onNavigate }) => {
                 <section className="mb-8 lg:mb-48 relative">
                     <div className="flex items-center justify-between mb-4 lg:mb-16 px-4">
                         <div className="flex items-center gap-6">
-                            <h2 className="text-xs font-black uppercase tracking-[0.3em] lg:tracking-[0.6em] text-brand-cyan">SAISON 2026 - LES PROCHAINES PRODUCTIONS</h2>
+                            <h2 className="text-xs font-black uppercase tracking-[0.3em] lg:tracking-[0.6em] text-brand-cyan">SAISON 2026-2027 - LES PROCHAINES PRODUCTIONS</h2>
                             <div className="h-px w-32 bg-brand-cyan/30 hidden md:block"></div>
                         </div>
                     </div>
@@ -392,7 +487,7 @@ const ProductionSpectacles: React.FC<Props> = ({ onNavigate }) => {
                                 >
                                     <div className="mb-6 flex items-center gap-3 px-4 py-2 rounded-full border border-brand-magenta/30 bg-brand-magenta/5 dark:bg-brand-magenta/10 shadow-lg animate-breathe">
                                     <Sparkles size={12} className="text-brand-magenta" />
-                                    <span className="text-[10px] font-black text-brand-dark dark:text-white uppercase tracking-[0.2em]">Saison 2026</span>
+                                    <span className="text-[10px] font-black text-brand-dark dark:text-white uppercase tracking-[0.2em]">Saison 2026-2027</span>
                                     </div>
 
                                     <div className="relative w-full aspect-[2/3] rounded-[3rem] overflow-hidden border-2 border-black/5 dark:border-white/10 bg-white dark:bg-brand-dark-soft transition-all duration-500 hover:border-brand-magenta/50 shadow-xl group-hover:shadow-[0_30px_60px_-15px_rgba(255,0,122,0.3)]">
@@ -417,7 +512,7 @@ const ProductionSpectacles: React.FC<Props> = ({ onNavigate }) => {
                     {/* Index 2026 */}
                     <div>
                         <div className="flex items-center gap-6 mb-4 lg:mb-16 px-4">
-                            <h2 className="text-xs font-black uppercase tracking-[0.6em] text-brand-cyan whitespace-nowrap">INDEX SAISON 2026</h2>
+                            <h2 className="text-xs font-black uppercase tracking-[0.6em] text-brand-cyan whitespace-nowrap">INDEX SAISON 2026-2027</h2>
                             <div className="h-[1px] flex-1 bg-gradient-to-r from-brand-cyan/30 to-transparent"></div>
                         </div>
                         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-y-12 gap-x-6 lg:gap-x-10">
@@ -470,7 +565,7 @@ const ProductionSpectacles: React.FC<Props> = ({ onNavigate }) => {
                 <div className="space-y-12 lg:space-y-64 mb-12 lg:mb-64">
                     <div className="flex flex-col items-center gap-4 mb-6 lg:mb-32">
                         <div className="h-20 w-px bg-gradient-to-b from-transparent to-brand-cyan"></div>
-                        <h2 className="text-xs font-black uppercase tracking-[1em] text-brand-cyan">FOCUS SAISON 2026</h2>
+                        <h2 className="text-xs font-black uppercase tracking-[1em] text-brand-cyan">FOCUS SAISON 2026-2027</h2>
                     </div>
 
                     {upcomingShows.map((show, i) => {
@@ -493,7 +588,7 @@ const ProductionSpectacles: React.FC<Props> = ({ onNavigate }) => {
 
                                     <div className={`lg:col-span-7 ${i % 2 !== 0 ? 'lg:order-1' : ''}`}>
                                         <div className="flex flex-wrap gap-4 mb-10">
-                                            <div className="px-5 py-2 rounded-full bg-brand-cyan text-brand-dark text-[9px] font-black uppercase tracking-widest">EXCLUSIVITÉ 2026</div>
+                                            <div className="px-5 py-2 rounded-full bg-brand-cyan text-brand-dark text-[9px] font-black uppercase tracking-widest">SAISON 2026-2027</div>
                                             <div className="px-5 py-2 rounded-full bg-black/5 dark:bg-white/10 text-brand-dark dark:text-white text-[9px] font-black uppercase tracking-widest">DURÉE {show.duration}</div>
                                             <div className="px-5 py-2 rounded-full bg-black/5 dark:bg-white/10 text-brand-dark dark:text-white text-[9px] font-black uppercase tracking-widest">{show.artists}</div>
                                         </div>
@@ -514,6 +609,16 @@ const ProductionSpectacles: React.FC<Props> = ({ onNavigate }) => {
                                             </div>
 
                                             <div className="flex flex-col sm:flex-row gap-6 mb-12">
+                                                {show.ticketUrl && (
+                                                    <a
+                                                        href={show.ticketUrl}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className="py-7 px-14 text-sm shadow-xl bg-brand-magenta text-white rounded-full font-black uppercase tracking-widest inline-flex items-center justify-center gap-3"
+                                                    >
+                                                        <Ticket size={18} /> Billetterie
+                                                    </a>
+                                                )}
                                                 <button onClick={() => handleContact(show.title)} className="py-7 px-14 text-sm shadow-xl bg-white text-brand-dark rounded-full font-black uppercase tracking-widest">Pré-réserver pour ma commune</button>
                                                 <button onClick={() => handleArtistApplication()} className="py-7 px-10 border border-brand-cyan text-brand-cyan rounded-full font-black uppercase tracking-widest">Postuler au Casting</button>
                                             </div>

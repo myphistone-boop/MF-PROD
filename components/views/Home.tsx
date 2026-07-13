@@ -9,6 +9,9 @@ import DiscoverSection from '../sections/DiscoverSection';
 import UpcomingShows from '../sections/UpcomingShows';
 import Partners from '../sections/Partners';
 import NowPlaying from '../sections/NowPlaying';
+import SeasonBanner from '../sections/SeasonBanner';
+import AfficheCoco from '../sections/AfficheCoco';
+import Inscriptions from '../sections/Inscriptions';
 
 interface HomeProps {
   onNavigate: (view: View) => void;
@@ -17,12 +20,21 @@ interface HomeProps {
 const Home: React.FC<HomeProps> = ({ onNavigate }) => {
   return (
     <div className="w-full relative bg-brand-light dark:bg-brand-dark transition-colors duration-500">
+      {/* Banderole Saison 2026-2027 */}
+      <SeasonBanner />
+
       <Hero onNavigate={onNavigate} />
-      
-      {/* Section À l'affiche - Vidéo & Focus Superstar */}
+
+      {/* Section À l'affiche - COCO + Billetterie */}
+      <AfficheCoco onNavigate={onNavigate} />
+
+      {/* Inscriptions Saison 2026-2027 */}
+      <Inscriptions />
+
+      {/* Nos créations - Vidéo & Focus Superstar */}
       <NowPlaying onNavigate={onNavigate} />
 
-      {/* Productions 2026 */}
+      {/* Productions Saison 2026-2027 */}
       <UpcomingShows />
       
       <div id="prestations">

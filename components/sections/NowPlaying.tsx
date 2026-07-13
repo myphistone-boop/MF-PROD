@@ -32,7 +32,7 @@ const NowPlaying: React.FC<NowPlayingProps> = ({ onNavigate }) => {
               <div className="mb-8">
                 <div className="inline-flex items-center gap-3 px-5 py-2 rounded-full border border-brand-magenta/30 bg-brand-magenta/10 mb-6">
                   <Sparkles size={14} className="text-brand-magenta animate-pulse" />
-                  <span className="text-[10px] uppercase tracking-[0.4em] text-brand-magenta font-black">Actuellement à l'affiche</span>
+                  <span className="text-[10px] uppercase tracking-[0.4em] text-brand-magenta font-black">Nos créations</span>
                 </div>
                 
                 <h2 className="font-sans font-black text-5xl lg:text-7xl text-brand-dark dark:text-white leading-[0.85] tracking-tighter mb-6 uppercase">
@@ -86,7 +86,7 @@ const NowPlaying: React.FC<NowPlayingProps> = ({ onNavigate }) => {
               <div className="absolute top-4 left-4 lg:top-8 lg:left-8 z-20 flex items-center gap-2 px-3 py-1.5 rounded-full backdrop-blur-xl bg-brand-dark/30 border border-white/20">
                 <div className="relative w-2 h-2 rounded-full bg-brand-magenta animate-pulse"></div>
                 <span className="text-[8px] lg:text-[10px] font-black uppercase tracking-widest text-white">
-                    {shouldShowVideo ? "À l'affiche : SuperStar" : "Focus : SuperStars"}
+                    Nos créations : SuperStars
                 </span>
               </div>
               
