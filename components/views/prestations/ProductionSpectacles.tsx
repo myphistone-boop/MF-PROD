@@ -9,12 +9,14 @@ import {
   MousePointer2, ChevronLeft, Calendar,
   ImageIcon, History, ChevronDown, Ticket
 } from 'lucide-react';
+import Lightbox from '../../ui/Lightbox';
 
 interface Props { onNavigate: (view: View, context?: BookingContext) => void; }
 
 const ProductionSpectacles: React.FC<Props> = ({ onNavigate }) => {
     const [mounted, setMounted] = useState(false);
     const [expandedShows, setExpandedShows] = useState<Set<string>>(new Set());
+    const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
     const scrollRef = useRef<HTMLDivElement>(null);
     
     useEffect(() => { setMounted(true); window.scrollTo(0, 0); }, []);
@@ -580,7 +582,10 @@ const ProductionSpectacles: React.FC<Props> = ({ onNavigate }) => {
 
                                 <div className={`grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 items-center ${i % 2 !== 0 ? 'lg:flex-row-reverse' : ''}`}>
                                     <div className={`lg:col-span-5 ${i % 2 !== 0 ? 'lg:order-2' : ''}`}>
-                                        <div className="relative aspect-[2/3] rounded-[4rem] overflow-hidden shadow-2xl border-4 border-white dark:border-brand-dark-soft group-hover:scale-105 transition-transform duration-700 bg-brand-dark-soft">
+                                        <div
+                                            onClick={() => setLightbox({ src: show.image, alt: show.title })}
+                                            className="relative aspect-[2/3] rounded-[4rem] overflow-hidden shadow-2xl border-4 border-white dark:border-brand-dark-soft group-hover:scale-105 transition-transform duration-700 bg-brand-dark-soft cursor-zoom-in"
+                                        >
                                             <img src={show.image} alt={show.title} className="w-full h-full object-contain" />
                                             <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/20 to-transparent pointer-events-none"></div>
                                         </div>
@@ -659,7 +664,10 @@ const ProductionSpectacles: React.FC<Props> = ({ onNavigate }) => {
 
                                 <div className={`grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 items-start ${i % 2 !== 0 ? 'lg:flex-row-reverse' : ''}`}>
                                     <div className={`lg:col-span-5 ${i % 2 !== 0 ? 'lg:order-2' : ''}`}>
-                                        <div className="relative aspect-[2/3] rounded-[3rem] overflow-hidden shadow-2xl border-4 border-white dark:border-brand-dark-soft transition-transform duration-700 bg-brand-dark-soft">
+                                        <div
+                                            onClick={() => setLightbox({ src: show.image, alt: show.title })}
+                                            className="relative aspect-[2/3] rounded-[3rem] overflow-hidden shadow-2xl border-4 border-white dark:border-brand-dark-soft transition-transform duration-700 bg-brand-dark-soft cursor-zoom-in"
+                                        >
                                             <img src={show.image} alt={show.title} className="w-full h-full object-contain" />
                                             <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/20 to-transparent pointer-events-none"></div>
                                             <div className="absolute top-8 left-8 bg-brand-magenta text-white px-6 py-2 rounded-full text-[10px] font-black uppercase tracking-widest shadow-xl">{show.year}</div>
@@ -694,8 +702,9 @@ const ProductionSpectacles: React.FC<Props> = ({ onNavigate }) => {
                                                         </div>
                                                         <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
                                                             {show.gallery.map((imgUrl, gIdx) => (
-                                                                <div 
-                                                                    key={gIdx} 
+                                                                <div
+                                                                    key={gIdx}
+                                                                    onClick={() => setLightbox({ src: imgUrl, alt: `${show.title} - photo ${gIdx + 1}` })}
                                                                     className="aspect-square rounded-2xl overflow-hidden border border-black/10 dark:border-white/10 group/img cursor-zoom-in"
                                                                 >
                                                                     <img 
@@ -744,6 +753,10 @@ const ProductionSpectacles: React.FC<Props> = ({ onNavigate }) => {
                     })}
                 </div>
             </div>
+
+            {lightbox && (
+                <Lightbox src={lightbox.src} alt={lightbox.alt} onClose={() => setLightbox(null)} />
+            )}
 
             <style dangerouslySetInnerHTML={{ __html: `
                 .no-scrollbar::-webkit-scrollbar { display: none; }

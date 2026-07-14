@@ -1,14 +1,17 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import { View } from '../../types';
 import { ASSETS } from '../../assets';
 import { Sparkles, Ticket, ArrowRight, Zap } from 'lucide-react';
+import Lightbox from '../ui/Lightbox';
 
 interface AfficheCocoProps {
   onNavigate: (view: View, context?: any) => void;
 }
 
 const AfficheCoco: React.FC<AfficheCocoProps> = ({ onNavigate }) => {
+  const [zoomed, setZoomed] = useState(false);
+
   return (
     <section className="relative pt-8 pb-12 lg:pt-10 lg:pb-20 bg-brand-light dark:bg-brand-dark lg:transition-colors lg:duration-500 overflow-hidden">
       <div className="absolute top-1/2 left-0 w-[600px] h-[600px] bg-brand-orange/5 rounded-full blur-[120px] pointer-events-none -translate-y-1/2 opacity-50" />
@@ -18,7 +21,10 @@ const AfficheCoco: React.FC<AfficheCocoProps> = ({ onNavigate }) => {
 
           {/* Affiche */}
           <div className="w-full lg:w-2/5 order-1">
-            <div className="relative rounded-[2rem] lg:rounded-[3.5rem] overflow-hidden border-4 border-white dark:border-brand-dark-soft shadow-2xl aspect-[2/3] bg-black max-w-[420px] mx-auto">
+            <div
+              onClick={() => setZoomed(true)}
+              className="relative rounded-[2rem] lg:rounded-[3.5rem] overflow-hidden border-4 border-white dark:border-brand-dark-soft shadow-2xl aspect-[2/3] bg-black max-w-[420px] mx-auto cursor-zoom-in"
+            >
               <img src={ASSETS.SAISON_26_27.COCO_AFFICHE} className="w-full h-full object-cover" alt="Affiche du spectacle COCO" loading="eager" />
 
               <div className="absolute top-4 left-4 lg:top-8 lg:left-8 z-20 flex items-center gap-2 px-3 py-1.5 rounded-full backdrop-blur-xl bg-brand-dark/30 border border-white/20">
@@ -74,6 +80,14 @@ const AfficheCoco: React.FC<AfficheCocoProps> = ({ onNavigate }) => {
           </div>
         </div>
       </div>
+
+      {zoomed && (
+        <Lightbox
+          src={ASSETS.SAISON_26_27.COCO_AFFICHE}
+          alt="Affiche du spectacle COCO"
+          onClose={() => setZoomed(false)}
+        />
+      )}
     </section>
   );
 };

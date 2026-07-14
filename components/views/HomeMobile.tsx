@@ -5,6 +5,7 @@ import { ASSETS } from '../../assets';
 import { Zap, Play, Calendar, Star, Mic2, Handshake, Phone, Mail, MapPin, ChevronLeft, ChevronRight, Sparkles, Ticket, Download } from 'lucide-react';
 import { Button } from '../ui/Button';
 import SeasonBanner from '../sections/SeasonBanner';
+import Lightbox from '../ui/Lightbox';
 
 interface HomeMobileProps {
   onNavigate: (view: View) => void;
@@ -12,6 +13,7 @@ interface HomeMobileProps {
 
 const HomeMobile: React.FC<HomeMobileProps> = ({ onNavigate }) => {
   const [currentShowIndex, setCurrentShowIndex] = useState(0);
+  const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
   const shows = ASSETS.SHOWS_2026_27;
 
   const scrollToPrestations = () => {
@@ -89,7 +91,10 @@ const HomeMobile: React.FC<HomeMobileProps> = ({ onNavigate }) => {
             Un voyage coloré et émouvant inspiré des traditions et de la magie des souvenirs. Une épopée musicale pour toute la famille.
           </p>
 
-          <div className="relative aspect-[2/3] rounded-2xl overflow-hidden bg-brand-dark-soft mb-6">
+          <div
+            onClick={() => setLightbox({ src: ASSETS.SAISON_26_27.COCO_AFFICHE, alt: "Affiche du spectacle COCO" })}
+            className="relative aspect-[2/3] rounded-2xl overflow-hidden bg-brand-dark-soft mb-6 cursor-zoom-in"
+          >
             <img src={ASSETS.SAISON_26_27.COCO_AFFICHE} className="w-full h-full object-cover" alt="Affiche du spectacle COCO" loading="eager" />
           </div>
 
@@ -129,12 +134,10 @@ const HomeMobile: React.FC<HomeMobileProps> = ({ onNavigate }) => {
                 Téléchargez la fiche d'inscription pour la saison 2026-2027 et contactez-nous pour finaliser votre inscription.
               </p>
 
-              {/* Aperçu de la fiche - clic pour ouvrir le PDF */}
-              <a
-                href={ASSETS.SAISON_26_27.FICHE_INSCRIPTION}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block mb-4 rounded-2xl overflow-hidden border border-white/10 bg-white max-w-[220px] mx-auto"
+              {/* Aperçu de la fiche - clic pour agrandir */}
+              <div
+                onClick={() => setLightbox({ src: "/fiche-inscription-preview.webp", alt: "Fiche d'inscription MF Prod 2026-2027" })}
+                className="block mb-4 rounded-2xl overflow-hidden border border-white/10 bg-white max-w-[220px] mx-auto cursor-zoom-in"
               >
                 <img
                   src="/fiche-inscription-preview.webp"
@@ -142,7 +145,7 @@ const HomeMobile: React.FC<HomeMobileProps> = ({ onNavigate }) => {
                   className="w-full h-auto"
                   loading="lazy"
                 />
-              </a>
+              </div>
 
               <a
                 href={ASSETS.SAISON_26_27.FICHE_INSCRIPTION}
@@ -179,11 +182,9 @@ const HomeMobile: React.FC<HomeMobileProps> = ({ onNavigate }) => {
             Chaque mois, un événement ou un spectacle dans votre salle de spectacle à Cornas.
           </p>
 
-          <a
-            href={ASSETS.SAISON_26_27.PROGRAMMATION}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block rounded-2xl overflow-hidden border border-white/10 bg-brand-dark-soft mb-4"
+          <div
+            onClick={() => setLightbox({ src: ASSETS.SAISON_26_27.PROGRAMMATION, alt: "Programmation 2026-2027 de L'Atelier MF Prod à Cornas" })}
+            className="block rounded-2xl overflow-hidden border border-white/10 bg-brand-dark-soft mb-4 cursor-zoom-in"
           >
             <img
               src={ASSETS.SAISON_26_27.PROGRAMMATION}
@@ -191,7 +192,7 @@ const HomeMobile: React.FC<HomeMobileProps> = ({ onNavigate }) => {
               className="w-full h-auto"
               loading="lazy"
             />
-          </a>
+          </div>
 
           <a
             href={ASSETS.SAISON_26_27.TELEPHONE_LINK}
@@ -278,8 +279,11 @@ const HomeMobile: React.FC<HomeMobileProps> = ({ onNavigate }) => {
               {/* Titre au-dessus */}
               <h3 className="font-black text-2xl text-white uppercase mb-4 text-center">{shows[currentShowIndex].title}</h3>
 
-              {/* Image sans overlay */}
-              <div className="relative aspect-[2/3] rounded-2xl overflow-hidden">
+              {/* Image sans overlay - clic pour agrandir */}
+              <div
+                onClick={() => setLightbox({ src: shows[currentShowIndex].url, alt: shows[currentShowIndex].title })}
+                className="relative aspect-[2/3] rounded-2xl overflow-hidden cursor-zoom-in"
+              >
                 <img src={shows[currentShowIndex].url} className="w-full h-full object-cover" alt={shows[currentShowIndex].title} loading="eager" />
               </div>
 
@@ -475,6 +479,10 @@ const HomeMobile: React.FC<HomeMobileProps> = ({ onNavigate }) => {
           </div>
         </div>
       </footer>
+
+      {lightbox && (
+        <Lightbox src={lightbox.src} alt={lightbox.alt} onClose={() => setLightbox(null)} />
+      )}
     </div>
   );
 };

@@ -1,12 +1,15 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import { ASSETS } from '../../assets';
 import { CalendarDays, Phone, Star, MapPin } from 'lucide-react';
+import Lightbox from '../ui/Lightbox';
 
 /**
  * Section Programmation : l'affiche des événements de L'Atelier MF Prod à Cornas.
  */
 const Programmation: React.FC = () => {
+  const [zoomed, setZoomed] = useState(false);
+
   return (
     <section id="programmation" className="relative py-12 lg:py-20 bg-brand-light dark:bg-brand-dark lg:transition-colors lg:duration-500 overflow-hidden">
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-brand-magenta/5 rounded-full blur-[120px] pointer-events-none" />
@@ -54,11 +57,9 @@ const Programmation: React.FC = () => {
 
           {/* Affiche programmation */}
           <div className="w-full lg:w-3/5 order-1 lg:order-2">
-            <a
-              href={ASSETS.SAISON_26_27.PROGRAMMATION}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block max-w-[540px] mx-auto group"
+            <button
+              onClick={() => setZoomed(true)}
+              className="block w-full max-w-[540px] mx-auto group cursor-zoom-in"
               aria-label="Voir la programmation en grand"
             >
               <div className="relative rounded-[2rem] lg:rounded-[3rem] overflow-hidden border-4 border-white dark:border-brand-dark-soft shadow-2xl transition-all duration-500 group-hover:border-brand-magenta/40 group-hover:scale-[1.01] bg-brand-dark-soft">
@@ -69,10 +70,18 @@ const Programmation: React.FC = () => {
                   loading="lazy"
                 />
               </div>
-            </a>
+            </button>
           </div>
         </div>
       </div>
+
+      {zoomed && (
+        <Lightbox
+          src={ASSETS.SAISON_26_27.PROGRAMMATION}
+          alt="Programmation 2026-2027 de L'Atelier MF Prod à Cornas"
+          onClose={() => setZoomed(false)}
+        />
+      )}
     </section>
   );
 };
