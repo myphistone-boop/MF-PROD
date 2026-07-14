@@ -163,6 +163,45 @@ const HomeMobile: React.FC<HomeMobileProps> = ({ onNavigate }) => {
         </div>
       </section>
 
+      {/* PROGRAMMATION L'ATELIER MF PROD - Version mobile simple */}
+      <section className="relative pt-4 pb-12 bg-brand-dark px-6">
+        <div className="max-w-[1400px] mx-auto">
+          <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full border border-brand-magenta/30 bg-brand-magenta/10 mb-4">
+            <Calendar size={12} className="text-brand-magenta" />
+            <span className="text-[8px] uppercase tracking-[0.3em] text-brand-magenta font-bold">L'Atelier MF Prod — Cornas</span>
+          </div>
+
+          <h2 className="font-sans font-black text-3xl text-white mb-3 tracking-tighter uppercase leading-none">
+            PROGRAMMATION <span className="gradient-text italic">2026-2027</span>
+          </h2>
+
+          <p className="text-sm text-brand-light/60 mb-6 leading-relaxed">
+            Chaque mois, un événement ou un spectacle dans votre salle de spectacle à Cornas.
+          </p>
+
+          <a
+            href={ASSETS.SAISON_26_27.PROGRAMMATION}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block rounded-2xl overflow-hidden border border-white/10 bg-brand-dark-soft mb-4"
+          >
+            <img
+              src={ASSETS.SAISON_26_27.PROGRAMMATION}
+              alt="Programmation 2026-2027 de L'Atelier MF Prod à Cornas"
+              className="w-full h-auto"
+              loading="lazy"
+            />
+          </a>
+
+          <a
+            href={ASSETS.SAISON_26_27.TELEPHONE_LINK}
+            className="flex items-center justify-center gap-3 w-full py-4 rounded-full bg-brand-magenta text-white font-black uppercase tracking-widest text-[10px]"
+          >
+            <Phone size={16} /> Réservations : {ASSETS.SAISON_26_27.TELEPHONE}
+          </a>
+        </div>
+      </section>
+
       {/* NOS CRÉATIONS - Version mobile simple */}
       <section className="relative pt-4 pb-12 bg-brand-dark px-6">
         <div className="max-w-[1400px] mx-auto">

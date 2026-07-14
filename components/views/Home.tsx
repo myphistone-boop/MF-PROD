@@ -12,6 +12,7 @@ import NowPlaying from '../sections/NowPlaying';
 import SeasonBanner from '../sections/SeasonBanner';
 import AfficheCoco from '../sections/AfficheCoco';
 import Inscriptions from '../sections/Inscriptions';
+import Programmation from '../sections/Programmation';
 
 interface HomeProps {
   onNavigate: (view: View) => void;
@@ -30,6 +31,9 @@ const Home: React.FC<HomeProps> = ({ onNavigate }) => {
 
       {/* Inscriptions Saison 2026-2027 */}
       <Inscriptions />
+
+      {/* Programmation de L'Atelier MF Prod */}
+      <Programmation />
 
       {/* Nos créations - Vidéo & Focus Superstar */}
       <NowPlaying onNavigate={onNavigate} />

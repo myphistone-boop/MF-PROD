@@ -49,6 +49,7 @@ export const ASSETS = {
     COCO_AFFICHE: getAsset("Modif%20Juillet/COCO.webp"),
     BILLETTERIE_COCO: "https://www.billetweb.fr/shop.php?event=coco2&multi=40890&from_multi=1&fbclid=IwVERDUAS9-IJwZG9mA2ZkaWQWUKRrVWe6I3_dsz1r0uTka9u1axMv1WV4dG4DYWVtAjEwAHNydGMGYXBwX2lkCjY2Mjg1NjgzNzkAAR5J11_7zVSBzyCcXvJOXy6NpcH5z0yG4JeROiu9daBmkXIuiJ4VM0jUDvuhEw_aem_eDdWovblAK6P7AjcSzrZSw",
     FICHE_INSCRIPTION: getAsset("Modif%20Juillet/fiche%20inscription%20mf%20prod%202627%20(1).pdf"),
+    PROGRAMMATION: getAsset("Modif%20Juillet/50eaef66-b1e4-4a82-8a85-00ad40c97d3a.webp"),
     DEMARRAGE: "Démarrage le 7 septembre",
     TELEPHONE: "06 06 57 89 51",
     TELEPHONE_LINK: "tel:+33606578951",
