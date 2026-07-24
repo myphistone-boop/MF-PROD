@@ -55,7 +55,7 @@ const BookingView: React.FC<BookingViewProps> = ({
                     <div className="w-24 h-24 bg-brand-cyan/20 text-brand-cyan rounded-full flex items-center justify-center mx-auto mb-8 shadow-lg">
                         <CheckCircle2 size={48} />
                     </div>
-                    <h2 className="text-4xl font-black mb-4 uppercase tracking-tighter text-white">C'est Partis !</h2>
+                    <h2 className="text-4xl font-black mb-4 uppercase tracking-tighter text-white">C'est parti !</h2>
                     <p className="text-brand-light/60 mb-10 leading-relaxed font-light">
                         Votre demande pour <strong>{activeContext.serviceName}</strong> a été reçue. Mikaël vous contactera très rapidement.
                     </p>
