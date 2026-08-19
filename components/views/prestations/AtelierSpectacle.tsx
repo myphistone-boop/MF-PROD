@@ -31,7 +31,7 @@ const AtelierSpectacle: React.FC<Props> = ({ onNavigate }) => {
     };
 
     // --- DATA ---
-    const shows2026 = ASSETS.SHOWS_2026; 
+    const shows2026 = ASSETS.SHOWS_2026_27;
     
     const historicalCreations = [
         { title: "GROUPE FEVER", id: "fever", url: getShowAsset("_coaching-vocal-drome-ardeche__Affiche-groupe-fever-1.webp") },
